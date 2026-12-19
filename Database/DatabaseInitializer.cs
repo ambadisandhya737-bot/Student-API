@@ -25,11 +25,11 @@ namespace StudentApplicationAPI.Database
         public static DbConnectionProvider Initialize(IConfiguration configuration, ILogger logger)
         {
             var configured = configuration.GetConnectionString("DefaultConnection")
-                ?? "data source=.\\MSSQLSERVER01;initial catalog=studentdb1;integrated security=sspi;TrustServerCertificate=true";
+                ?? "data source=LAPTOP-86CD2SBO;initial catalog=StudentDB;integrated security=sspi;TrustServerCertificate=True";
 
             var baseBuilder = new SqlConnectionStringBuilder(configured);
             var databaseName = string.IsNullOrWhiteSpace(baseBuilder.InitialCatalog)
-                ? "studentdb1"
+                ? "StudentDB"
                 : baseBuilder.InitialCatalog;
 
             var candidates = BuildCandidateServers(baseBuilder.DataSource);
@@ -126,9 +126,9 @@ namespace StudentApplicationAPI.Database
             cn.Open();
 
             const string createTableSql = """
-                IF OBJECT_ID('dbo.student', 'U') IS NULL
+                IF OBJECT_ID('dbo.Student', 'U') IS NULL
                 BEGIN
-                    CREATE TABLE dbo.student (
+                    CREATE TABLE dbo.Student (
                         Sid INT PRIMARY KEY CHECK (Sid > 0),
                         Sname VARCHAR(50) NOT NULL CHECK (LEN(LTRIM(RTRIM(Sname))) > 0 AND Sname NOT LIKE '%[^A-Za-z]%'),
                         Course VARCHAR(50) NOT NULL CHECK (Course IN ('Testing', 'SQL', 'Python', 'java', 'Dotnet')),
@@ -143,13 +143,13 @@ namespace StudentApplicationAPI.Database
                 createCmd.ExecuteNonQuery();
             }
 
-            using var countCmd = new SqlCommand("SELECT COUNT(*) FROM dbo.student;", cn);
+            using var countCmd = new SqlCommand("SELECT COUNT(*) FROM dbo.Student;", cn);
             var existingCount = Convert.ToInt32(countCmd.ExecuteScalar());
 
             if (existingCount == 0)
             {
                 const string seedSql = """
-                    INSERT INTO dbo.student (Sid, Sname, Course, Fees, Mobile)
+                    INSERT INTO dbo.Student (Sid, Sname, Course, Fees, Mobile)
                     VALUES
                         (1, 'jhansi', 'Dotnet', 33000, '7396154880'),
                         (2, 'rahul',  'java',   45000, '9234578231'),

@@ -1,7 +1,6 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.SqlClient;
-using StudentApplicationAPI.Database;
 using StudentApplicationAPI.Models;
 
 namespace StudentApplicationAPI.Controllers
@@ -10,12 +9,7 @@ namespace StudentApplicationAPI.Controllers
     [ApiController]
     public class StudentMController : ControllerBase
     {
-        private readonly string cs;
-
-        public StudentMController(DbConnectionProvider dbConnection)
-        {
-            cs = dbConnection.ConnectionString;
-        }
+        string cs = "data source=LAPTOP-86CD2SBO;initial catalog=StudentDB;integrated security=sspi;TrustServerCertificate=true";
 
         [HttpPost]
         public IActionResult InsertStudents(int Sid, string Sname, string Course, int Fees, string Mobile)
@@ -64,10 +58,10 @@ namespace StudentApplicationAPI.Controllers
                     string qry = "select * from Student ";
                     SqlCommand cmd = new SqlCommand(qry, cn);
                     SqlDataReader dr = cmd.ExecuteReader();
-                    List<StudentIModelss> lst = new List<StudentIModelss>();
+                    List<StudentModel> lst = new List<StudentModel>();
                     while (dr.Read())
                     {
-                        StudentIModelss sm = new StudentIModelss();
+                        StudentModel sm = new StudentModel();
                         sm.Sid = Convert.ToInt32(dr["Sid"]);
                         sm.Sname = Convert.ToString(dr["Sname"]) ?? "";
                         sm.Course = Convert.ToString(dr["Course"]) ?? "";
@@ -107,10 +101,10 @@ namespace StudentApplicationAPI.Controllers
                     SqlCommand cmd = new SqlCommand(qry, cn);
                     cmd.Parameters.AddWithValue("@Sid", Sid);
                     SqlDataReader dr = cmd.ExecuteReader();
-                    List<StudentIModelss> lst = new List<StudentIModelss>();
+                    List<StudentModel> lst = new List<StudentModel>();
                     while (dr.Read())
                     {
-                        StudentIModelss sm = new StudentIModelss();
+                        StudentModel sm = new StudentModel();
                         sm.Sid = Convert.ToInt32(dr["Sid"]);
                         sm.Sname = Convert.ToString(dr["Sname"]) ?? "";
                         sm.Course = Convert.ToString(dr["Course"]) ?? "";

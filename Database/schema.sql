@@ -1,17 +1,17 @@
 -- Create database if it does not exist
-IF DB_ID('studentdb1') IS NULL
+IF DB_ID('StudentDB') IS NULL
 BEGIN
-    CREATE DATABASE studentdb1;
+    CREATE DATABASE StudentDB;
 END
 GO
 
-USE studentdb1;
+USE StudentDB;
 GO
 
--- Create student table matching studentdb1.dbo.student and StudentIModelss
-IF OBJECT_ID('dbo.student', 'U') IS NULL
+-- Create Student table matching StudentDB.dbo.Student and StudentModel
+IF OBJECT_ID('dbo.Student', 'U') IS NULL
 BEGIN
-    CREATE TABLE dbo.student (
+    CREATE TABLE dbo.Student (
         Sid INT PRIMARY KEY CHECK (Sid > 0),
         Sname VARCHAR(50) NOT NULL CHECK (LEN(LTRIM(RTRIM(Sname))) > 0 AND Sname NOT LIKE '%[^A-Za-z]%'),
         Course VARCHAR(50) NOT NULL CHECK (Course IN ('Testing', 'SQL', 'Python', 'java', 'Dotnet')),
@@ -22,9 +22,9 @@ END
 GO
 
 -- Seed sample records if the table is empty
-IF NOT EXISTS (SELECT 1 FROM dbo.student)
+IF NOT EXISTS (SELECT 1 FROM dbo.Student)
 BEGIN
-    INSERT INTO dbo.student (Sid, Sname, Course, Fees, Mobile)
+    INSERT INTO dbo.Student (Sid, Sname, Course, Fees, Mobile)
     VALUES
         (1, 'jhansi', 'Dotnet', 33000, '7396154880'),
         (2, 'rahul',  'java',   45000, '9234578231'),
