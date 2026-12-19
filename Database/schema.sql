@@ -20,3 +20,15 @@ BEGIN
     );
 END
 GO
+
+-- Seed sample records if the table is empty
+IF NOT EXISTS (SELECT 1 FROM dbo.student)
+BEGIN
+    INSERT INTO dbo.student (Sid, Sname, Course, Fees, Mobile)
+    VALUES
+        (1, 'jhansi', 'Dotnet', 33000, '7396154880'),
+        (2, 'rahul',  'java',   45000, '9234578231'),
+        (3, 'sanjay', 'SQL',    33000, '9876543210'),
+        (4, 'rajesh', 'python', 42000, '9123456780');
+END
+GO

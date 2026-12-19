@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.SqlClient;
+using StudentApplicationAPI.Database;
 using StudentApplicationAPI.Models;
 
 namespace StudentApplicationAPI.Controllers
@@ -9,7 +10,12 @@ namespace StudentApplicationAPI.Controllers
     [ApiController]
     public class StudentMController : ControllerBase
     {
-        string cs = "data source=JANSI\\MSSQLSERVER01;initial catalog=studentdb1;integrated security=sspi;TrustServerCertificate=true";
+        private readonly string cs;
+
+        public StudentMController(DbConnectionProvider dbConnection)
+        {
+            cs = dbConnection.ConnectionString;
+        }
 
         [HttpPost]
         public IActionResult InsertStudents(int Sid, string Sname, string Course, int Fees, string Mobile)
