@@ -1,0 +1,23 @@
+@StudentApplicationAPI_HostAddress = http://localhost:5214
+
+### Get all students
+GET {{StudentApplicationAPI_HostAddress}}/api/StudentM
+Accept: application/json
+
+### Get student by ID
+GET {{StudentApplicationAPI_HostAddress}}/api/StudentM/1
+Accept: application/json
+
+### Insert a student
+### Allowed Course values: Testing, SQL, Python, java, Dotnet
+### Sname: letters only; Mobile: 10 digits; Sid > 0; Fees > 0
+POST {{StudentApplicationAPI_HostAddress}}/api/StudentM?Sid=5&Sname=John&Course=Dotnet&Fees=25000&Mobile=9876543210
+
+### Update full student details
+PUT {{StudentApplicationAPI_HostAddress}}/api/StudentM?Sid=5&Sname=JohnDoe&Course=Python&Fees=45000&Mobile=9876543210
+
+### Update partial student details (Course & Fees)
+PATCH {{StudentApplicationAPI_HostAddress}}/api/StudentM?Sid=5&Course=SQL&Fees=50000
+
+### Delete student by ID
+DELETE {{StudentApplicationAPI_HostAddress}}/api/StudentM/5

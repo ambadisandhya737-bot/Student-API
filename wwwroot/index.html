@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Management Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+            <path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" />
+          </svg>
+        </div>
+        <div>
+          <h1>StudentHub</h1>
+          <p class="subtitle">StudentApplicationAPI &middot; Management Console</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <a href="/swagger" target="_blank" rel="noopener" class="btn btn-ghost">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="16" y1="13" x2="8" y2="13" />
+            <line x1="16" y1="17" x2="8" y2="17" />
+          </svg>
+          Swagger UI
+        </a>
+        <button id="refreshBtn" class="btn btn-secondary" type="button" title="Refresh student list">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10" />
+            <polyline points="1 20 1 14 7 14" />
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+          </svg>
+          Refresh
+        </button>
+        <button id="addStudentBtn" class="btn btn-primary" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
+          Add Student
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- KPI Summary Cards -->
+      <section class="stats-grid" aria-label="Summary metrics">
+        <article class="stat-card">
+          <div class="stat-label">Total Students</div>
+          <div id="statTotalStudents" class="stat-value">0</div>
+          <div class="stat-meta">Enrolled records</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-label">Total Fees</div>
+          <div id="statTotalFees" class="stat-value">&#8377;0</div>
+          <div class="stat-meta">Combined tuition</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-label">Average Fee</div>
+          <div id="statAvgFees" class="stat-value">&#8377;0</div>
+          <div class="stat-meta">Per student</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-label">Active Courses</div>
+          <div id="statCourses" class="stat-value">0</div>
+          <div class="stat-meta">Out of 5 offered</div>
+        </article>
+      </section>
+
+      <!-- Toolbar & Table Card -->
+      <section class="card">
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <div class="search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input id="searchInput" type="search" placeholder="Filter by name, course, or mobile..." autocomplete="off" />
+            </div>
+
+            <select id="courseFilter" class="select-input" aria-label="Filter by course">
+              <option value="all">All Courses</option>
+              <option value="Dotnet">Dotnet</option>
+              <option value="java">java</option>
+              <option value="SQL">SQL</option>
+              <option value="Python">Python</option>
+              <option value="Testing">Testing</option>
+            </select>
+          </div>
+
+          <form id="lookupForm" class="lookup-form" novalidate>
+            <input id="lookupIdInput" type="number" min="1" placeholder="Find by ID..." aria-label="Find student by ID" />
+            <button type="submit" class="btn btn-secondary">Lookup</button>
+            <button id="clearLookupBtn" type="button" class="btn btn-ghost hidden">Show All</button>
+          </form>
+        </div>
+
+        <div id="statusBanner" class="status-banner hidden" role="status"></div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Student Name</th>
+                <th>Course</th>
+                <th class="text-right">Fees</th>
+                <th>Mobile</th>
+                <th class="text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="studentTableBody">
+              <tr>
+                <td colspan="6" class="empty-cell">Loading students...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add / Edit Student Modal (POST & PUT) -->
+  <div id="studentModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="studentModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="studentModalTitle">Add Student</h2>
+        <button class="icon-btn" type="button" data-close-modal="studentModal" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="studentForm" novalidate>
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="field">
+              <label for="fieldSid">Student ID <span class="req">*</span></label>
+              <input id="fieldSid" type="number" min="1" step="1" placeholder="e.g. 5" required />
+              <small class="hint">Positive integer (&gt; 0)</small>
+            </div>
+            <div class="field">
+              <label for="fieldCourse">Course <span class="req">*</span></label>
+              <select id="fieldCourse" required>
+                <option value="">Select course...</option>
+                <option value="Dotnet">Dotnet</option>
+                <option value="java">java</option>
+                <option value="SQL">SQL</option>
+                <option value="Python">Python</option>
+                <option value="Testing">Testing</option>
+              </select>
+              <small class="hint">Allowed database courses</small>
+            </div>
+            <div class="field field-full">
+              <label for="fieldSname">Student Name <span class="req">*</span></label>
+              <input id="fieldSname" type="text" maxlength="50" placeholder="e.g. Aarav" required />
+              <small class="hint">Letters only (A–Z), no spaces</small>
+            </div>
+            <div class="field">
+              <label for="fieldFees">Fees (&#8377;) <span class="req">*</span></label>
+              <input id="fieldFees" type="number" min="1" step="1" placeholder="e.g. 35000" required />
+              <small class="hint">Must be greater than 0</small>
+            </div>
+            <div class="field">
+              <label for="fieldMobile">Mobile Number <span class="req">*</span></label>
+              <input id="fieldMobile" type="tel" maxlength="10" inputmode="numeric" placeholder="10-digit number" required />
+              <small class="hint">Exactly 10 digits</small>
+            </div>
+          </div>
+          <div id="studentFormError" class="form-error hidden" role="alert"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="studentModal">Cancel</button>
+          <button id="studentSubmitBtn" type="submit" class="btn btn-primary">Save Student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Quick Patch Modal (PATCH Course & Fees) -->
+  <div id="patchModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="patchModalTitle">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2 id="patchModalTitle">Update Course &amp; Fees</h2>
+        <button class="icon-btn" type="button" data-close-modal="patchModal" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="patchForm" novalidate>
+        <div class="modal-body">
+          <p class="modal-context">Quick partial update (<code>PATCH</code>) for <strong id="patchStudentLabel">Student</strong></p>
+          <input id="patchSid" type="hidden" />
+          <div class="form-grid single-col">
+            <div class="field">
+              <label for="patchCourse">Course <span class="req">*</span></label>
+              <select id="patchCourse" required>
+                <option value="Dotnet">Dotnet</option>
+                <option value="java">java</option>
+                <option value="SQL">SQL</option>
+                <option value="Python">Python</option>
+                <option value="Testing">Testing</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="patchFees">Fees (&#8377;) <span class="req">*</span></label>
+              <input id="patchFees" type="number" min="1" step="1" required />
+            </div>
+          </div>
+          <div id="patchFormError" class="form-error hidden" role="alert"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="patchModal">Cancel</button>
+          <button id="patchSubmitBtn" type="submit" class="btn btn-primary">Apply Update</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="deleteModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2 id="deleteModalTitle">Delete Student</h2>
+        <button class="icon-btn" type="button" data-close-modal="deleteModal" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="delete-copy">
+          Are you sure you want to permanently remove <strong id="deleteStudentLabel">this student</strong>? This action cannot be undone.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" data-close-modal="deleteModal">Cancel</button>
+        <button id="confirmDeleteBtn" type="button" class="btn btn-danger">Delete Student</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
