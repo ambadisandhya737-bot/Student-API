@@ -24,6 +24,7 @@ const statTotalStudents = document.getElementById("statTotalStudents");
 const statTotalFees = document.getElementById("statTotalFees");
 const statAvgFees = document.getElementById("statAvgFees");
 const statCourses = document.getElementById("statCourses");
+const recordCountLabel = document.getElementById("recordCountLabel");
 
 // Student modal refs
 const studentModal = document.getElementById("studentModal");
@@ -158,8 +159,44 @@ function getFilteredStudents() {
   });
 }
 
+function getCourseDotClass(course) {
+  switch (String(course ?? "").toLowerCase()) {
+    case "dotnet":
+      return "dot-dotnet";
+    case "java":
+      return "dot-java";
+    case "sql":
+      return "dot-sql";
+    case "python":
+      return "dot-python";
+    case "testing":
+      return "dot-testing";
+    default:
+      return "";
+  }
+}
+
+function getAvatarClass(sid) {
+  const index = Math.abs(Number(sid) || 0) % 5;
+  return `av-${index}`;
+}
+
+function getInitials(name) {
+  const clean = String(name ?? "").trim();
+  if (!clean) return "?";
+  return clean.slice(0, 2).toUpperCase();
+}
+
 function renderTable() {
   const rows = getFilteredStudents();
+
+  if (recordCountLabel) {
+    const total = state.students.length;
+    recordCountLabel.textContent =
+      rows.length === total
+        ? `Showing ${total} ${total === 1 ? "student" : "students"}`
+        : `Showing ${rows.length} of ${total} students`;
+  }
 
   if (rows.length === 0) {
     const emptyMsg =
@@ -174,11 +211,19 @@ function renderTable() {
     .map((s) => {
       const sid = Number(s.sid);
       const badgeClass = getCourseBadgeClass(s.course);
+      const dotClass = getCourseDotClass(s.course);
+      const avatarClass = getAvatarClass(sid);
+      const initials = getInitials(s.sname);
       return `
         <tr>
           <td><span class="id-pill">#${escapeHtml(sid)}</span></td>
-          <td><span class="student-name">${escapeHtml(s.sname)}</span></td>
-          <td><span class="course-badge ${badgeClass}">${escapeHtml(s.course)}</span></td>
+          <td>
+            <div class="student-cell">
+              <span class="avatar ${avatarClass}" aria-hidden="true">${escapeHtml(initials)}</span>
+              <span class="student-name">${escapeHtml(s.sname)}</span>
+            </div>
+          </td>
+          <td><span class="course-badge ${badgeClass}"><i class="dot ${dotClass}" aria-hidden="true"></i>${escapeHtml(s.course)}</span></td>
           <td class="text-right fees-cell">${escapeHtml(formatINR(s.fees))}</td>
           <td class="mobile-cell">${escapeHtml(s.mobile)}</td>
           <td class="text-right">
