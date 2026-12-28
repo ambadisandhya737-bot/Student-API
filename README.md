@@ -20,7 +20,7 @@ You do **not** need to manually create the database or run SQL scripts when pull
 - On startup, `Database/DatabaseInitializer.cs`:
   1. Tries `ConnectionStrings:DefaultConnection` from `appsettings.json`.
   2. If that server is unreachable on your machine, automatically falls back to local SQL Server instances in order: `.\MSSQLSERVER01`, `.\SQLEXPRESS`, `localhost`, `(localdb)\MSSQLLocalDB`.
-  3. Automatically creates the `studentdb1` database and `dbo.student` table (with CHECK constraints) if they do not exist.
+  3. Automatically creates the `StudentDB` database and `dbo.Student` table (with CHECK constraints) if they do not exist.
   4. Seeds 4 sample rows if the table is empty.
 - For manual SQL setup or reference, see [`Database/schema.sql`](Database/schema.sql) (not ignored in `.gitignore`).
 
@@ -29,7 +29,7 @@ You do **not** need to manually create the database or run SQL scripts when pull
 To target a specific SQL Server instance without editing tracked files, set the environment variable:
 
 ```powershell
-$env:ConnectionStrings__DefaultConnection = "data source=YOUR_SERVER;initial catalog=studentdb1;integrated security=sspi;TrustServerCertificate=true"
+$env:ConnectionStrings__DefaultConnection = "data source=YOUR_SERVER;initial catalog=StudentDB;integrated security=sspi;TrustServerCertificate=true"
 ```
 
 Or edit `ConnectionStrings:DefaultConnection` in `appsettings.json`.
@@ -45,7 +45,7 @@ Or edit `ConnectionStrings:DefaultConnection` in `appsettings.json`.
 | `PATCH` | `/api/StudentM?Sid=&Course=&Fees=` | Update course & fees |
 | `DELETE` | `/api/StudentM/{Sid}` | Delete student by ID |
 
-### Table Validation Rules (`dbo.student`)
+### Table Validation Rules (`dbo.Student`)
 - `Sid`: positive integer (`> 0`)
 - `Sname`: letters only (`A–Z`), no spaces
 - `Course`: `Dotnet`, `java`, `SQL`, `Python`, or `Testing`
