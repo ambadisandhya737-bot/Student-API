@@ -3,74 +3,122 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Student Management Dashboard</title>
+  <title>StudentHub &middot; Student Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+  <div class="bg-orb orb-3" aria-hidden="true"></div>
+
   <div class="app-shell">
     <!-- Top Header -->
     <header class="topbar">
-      <div class="brand">
-        <div class="brand-icon" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-            <path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" />
-          </svg>
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+              <path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" />
+            </svg>
+          </div>
+          <div>
+            <h1>StudentHub</h1>
+            <p class="subtitle">
+              <span class="live-dot" aria-hidden="true"></span>
+              StudentApplicationAPI &middot; Live Dashboard
+            </p>
+          </div>
         </div>
-        <div>
-          <h1>StudentHub</h1>
-          <p class="subtitle">StudentApplicationAPI &middot; Management Console</p>
-        </div>
-      </div>
 
-      <div class="topbar-actions">
-        <a href="/swagger" target="_blank" rel="noopener" class="btn btn-ghost">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-            <polyline points="14 2 14 8 20 8" />
-            <line x1="16" y1="13" x2="8" y2="13" />
-            <line x1="16" y1="17" x2="8" y2="17" />
-          </svg>
-          Swagger UI
-        </a>
-        <button id="refreshBtn" class="btn btn-secondary" type="button" title="Refresh student list">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="23 4 23 10 17 10" />
-            <polyline points="1 20 1 14 7 14" />
-            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
-          </svg>
-          Refresh
-        </button>
-        <button id="addStudentBtn" class="btn btn-primary" type="button">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="12" y1="5" x2="12" y2="19" />
-            <line x1="5" y1="12" x2="19" y2="12" />
-          </svg>
-          Add Student
-        </button>
+        <div class="topbar-actions">
+          <a href="/swagger" target="_blank" rel="noopener" class="btn btn-glass">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="16" y1="13" x2="8" y2="13" />
+              <line x1="16" y1="17" x2="8" y2="17" />
+            </svg>
+            Swagger UI
+          </a>
+          <button id="refreshBtn" class="btn btn-glass" type="button" title="Refresh student list">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10" />
+              <polyline points="1 20 1 14 7 14" />
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+            </svg>
+            Refresh
+          </button>
+          <button id="addStudentBtn" class="btn btn-primary" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            Add Student
+          </button>
+        </div>
       </div>
     </header>
 
     <main class="main-content">
       <!-- KPI Summary Cards -->
       <section class="stats-grid" aria-label="Summary metrics">
-        <article class="stat-card">
-          <div class="stat-label">Total Students</div>
+        <article class="stat-card stat-indigo">
+          <div class="stat-top">
+            <div class="stat-label">Total Students</div>
+            <div class="stat-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+          </div>
           <div id="statTotalStudents" class="stat-value">0</div>
           <div class="stat-meta">Enrolled records</div>
         </article>
-        <article class="stat-card">
-          <div class="stat-label">Total Fees</div>
+
+        <article class="stat-card stat-emerald">
+          <div class="stat-top">
+            <div class="stat-label">Total Fees</div>
+            <div class="stat-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3a4.5 4.5 0 0 0 0-9" />
+              </svg>
+            </div>
+          </div>
           <div id="statTotalFees" class="stat-value">&#8377;0</div>
           <div class="stat-meta">Combined tuition</div>
         </article>
-        <article class="stat-card">
-          <div class="stat-label">Average Fee</div>
+
+        <article class="stat-card stat-amber">
+          <div class="stat-top">
+            <div class="stat-label">Average Fee</div>
+            <div class="stat-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                <polyline points="17 6 23 6 23 12" />
+              </svg>
+            </div>
+          </div>
           <div id="statAvgFees" class="stat-value">&#8377;0</div>
           <div class="stat-meta">Per student</div>
         </article>
-        <article class="stat-card">
-          <div class="stat-label">Active Courses</div>
+
+        <article class="stat-card stat-rose">
+          <div class="stat-top">
+            <div class="stat-label">Active Courses</div>
+            <div class="stat-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+              </svg>
+            </div>
+          </div>
           <div id="statCourses" class="stat-value">0</div>
           <div class="stat-meta">Out of 5 offered</div>
         </article>
@@ -78,6 +126,20 @@
 
       <!-- Toolbar & Table Card -->
       <section class="card">
+        <div class="card-header-bar">
+          <div>
+            <h2>Student Directory</h2>
+            <p id="recordCountLabel" class="card-subtitle">Loading records...</p>
+          </div>
+          <div class="course-legend" aria-hidden="true">
+            <span class="legend-chip"><i class="dot dot-dotnet"></i>Dotnet</span>
+            <span class="legend-chip"><i class="dot dot-java"></i>java</span>
+            <span class="legend-chip"><i class="dot dot-sql"></i>SQL</span>
+            <span class="legend-chip"><i class="dot dot-python"></i>Python</span>
+            <span class="legend-chip"><i class="dot dot-testing"></i>Testing</span>
+          </div>
+        </div>
+
         <div class="toolbar">
           <div class="toolbar-left">
             <div class="search-box">
@@ -85,7 +147,7 @@
                 <circle cx="11" cy="11" r="8" />
                 <line x1="21" y1="21" x2="16.65" y2="16.65" />
               </svg>
-              <input id="searchInput" type="search" placeholder="Filter by name, course, or mobile..." autocomplete="off" />
+              <input id="searchInput" type="search" placeholder="Search name, course, or mobile..." autocomplete="off" />
             </div>
 
             <select id="courseFilter" class="select-input" aria-label="Filter by course">
@@ -112,7 +174,7 @@
             <thead>
               <tr>
                 <th>ID</th>
-                <th>Student Name</th>
+                <th>Student</th>
                 <th>Course</th>
                 <th class="text-right">Fees</th>
                 <th>Mobile</th>
@@ -133,9 +195,9 @@
   <!-- Add / Edit Student Modal (POST & PUT) -->
   <div id="studentModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="studentModalTitle">
     <div class="modal">
-      <div class="modal-header">
+      <div class="modal-header modal-header-accent">
         <h2 id="studentModalTitle">Add Student</h2>
-        <button class="icon-btn" type="button" data-close-modal="studentModal" aria-label="Close modal">&times;</button>
+        <button class="icon-btn icon-btn-light" type="button" data-close-modal="studentModal" aria-label="Close modal">&times;</button>
       </div>
       <form id="studentForm" novalidate>
         <div class="modal-body">
@@ -186,9 +248,9 @@
   <!-- Quick Patch Modal (PATCH Course & Fees) -->
   <div id="patchModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="patchModalTitle">
     <div class="modal modal-sm">
-      <div class="modal-header">
+      <div class="modal-header modal-header-teal">
         <h2 id="patchModalTitle">Update Course &amp; Fees</h2>
-        <button class="icon-btn" type="button" data-close-modal="patchModal" aria-label="Close modal">&times;</button>
+        <button class="icon-btn icon-btn-light" type="button" data-close-modal="patchModal" aria-label="Close modal">&times;</button>
       </div>
       <form id="patchForm" novalidate>
         <div class="modal-body">
@@ -214,7 +276,7 @@
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-ghost" data-close-modal="patchModal">Cancel</button>
-          <button id="patchSubmitBtn" type="submit" class="btn btn-primary">Apply Update</button>
+          <button id="patchSubmitBtn" type="submit" class="btn btn-teal">Apply Update</button>
         </div>
       </form>
     </div>
@@ -223,9 +285,9 @@
   <!-- Delete Confirmation Modal -->
   <div id="deleteModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
     <div class="modal modal-sm">
-      <div class="modal-header">
+      <div class="modal-header modal-header-danger">
         <h2 id="deleteModalTitle">Delete Student</h2>
-        <button class="icon-btn" type="button" data-close-modal="deleteModal" aria-label="Close modal">&times;</button>
+        <button class="icon-btn icon-btn-light" type="button" data-close-modal="deleteModal" aria-label="Close modal">&times;</button>
       </div>
       <div class="modal-body">
         <p class="delete-copy">

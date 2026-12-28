@@ -1,6 +1,6 @@
 namespace StudentApplicationAPI.Models
 {
-    public class StudentIModelss
+    public class StudentModel
     {
         public int Sid { get; set; }
         public string Sname { get; set; } = string.Empty;

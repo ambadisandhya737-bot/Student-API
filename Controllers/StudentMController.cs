@@ -9,7 +9,7 @@ namespace StudentApplicationAPI.Controllers
     [ApiController]
     public class StudentMController : ControllerBase
     {
-        string cs = "data source=JANSI\\MSSQLSERVER01;initial catalog=studentdb1;integrated security=sspi;TrustServerCertificate=true";
+        string cs = "data source=LAPTOP-86CD2SBO;initial catalog=StudentDB;integrated security=sspi;TrustServerCertificate=true";
 
         [HttpPost]
         public IActionResult InsertStudents(int Sid, string Sname, string Course, int Fees, string Mobile)
@@ -58,10 +58,10 @@ namespace StudentApplicationAPI.Controllers
                     string qry = "select * from Student ";
                     SqlCommand cmd = new SqlCommand(qry, cn);
                     SqlDataReader dr = cmd.ExecuteReader();
-                    List<StudentIModelss> lst = new List<StudentIModelss>();
+                    List<StudentModel> lst = new List<StudentModel>();
                     while (dr.Read())
                     {
-                        StudentIModelss sm = new StudentIModelss();
+                        StudentModel sm = new StudentModel();
                         sm.Sid = Convert.ToInt32(dr["Sid"]);
                         sm.Sname = Convert.ToString(dr["Sname"]) ?? "";
                         sm.Course = Convert.ToString(dr["Course"]) ?? "";
@@ -101,10 +101,10 @@ namespace StudentApplicationAPI.Controllers
                     SqlCommand cmd = new SqlCommand(qry, cn);
                     cmd.Parameters.AddWithValue("@Sid", Sid);
                     SqlDataReader dr = cmd.ExecuteReader();
-                    List<StudentIModelss> lst = new List<StudentIModelss>();
+                    List<StudentModel> lst = new List<StudentModel>();
                     while (dr.Read())
                     {
-                        StudentIModelss sm = new StudentIModelss();
+                        StudentModel sm = new StudentModel();
                         sm.Sid = Convert.ToInt32(dr["Sid"]);
                         sm.Sname = Convert.ToString(dr["Sname"]) ?? "";
                         sm.Course = Convert.ToString(dr["Course"]) ?? "";
